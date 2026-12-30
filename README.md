@@ -15,6 +15,20 @@ soil probe ─► MCP3008 ─SPI─► plant_controller (C++) ─GPIO─► rela
                                plant.db (SQLite) ◄── Flask dashboard ◄── browser
 ```
 
+![Plant dashboard with soil moisture and watering history](docs/dashboard.png)
+
+*Six hours from the controller's `--simulate` mode, not a real plant. The simulated soil dries much faster than real soil.*
+
+## Start here
+
+If you only have a few minutes, look at these:
+
+1. [`watering_controller.cpp`](controller/src/watering_controller.cpp): every decision about when the pump runs, in under 60 lines.
+2. [`test_controller.cpp`](controller/tests/test_controller.cpp): tests the start and stop points, time limit, cooldown and shutdown with a fake clock.
+3. [`mcp3008.cpp`](controller/src/mcp3008.cpp) and [`gpio_relay.cpp`](controller/src/gpio_relay.cpp): the hardware side, kept separate so the logic can run without a Pi.
+
+The controller tests and 5 dashboard tests pass on a PC. They don't cover the SPI and GPIO drivers, which need a Raspberry Pi.
+
 ## Control logic
 
 `WateringController` (`controller/src/watering_controller.cpp`) has no I/O, so it is unit tested with a fake clock.
